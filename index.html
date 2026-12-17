@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can I Put This into AI? — AI Safety Challenge</title>
+<meta name="description" content="มินิเกม AI Safety Challenge: 8 สถานการณ์จากการทำงานในองค์กร ข้อมูลแบบนี้ใส่ AI ได้หรือไม่?">
+<meta property="og:title" content="Can I Put This into AI? — AI Safety Challenge">
+<meta property="og:description" content="8 สถานการณ์จากการทำงานในองค์กร ข้อมูลแบบนี้ใส่ AI ได้หรือไม่? ตอบแล้วดูเฉลยพร้อมเหตุผลทันที">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='9' y='1' width='14' height='30' rx='7' fill='%23111827'/%3E%3Ccircle cx='16' cy='8' r='4' fill='%23ff4d5e'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23ffc83d'/%3E%3Ccircle cx='16' cy='24' r='4' fill='%2333e08a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Chakra+Petch:wght@500;600;700&display=swap">
+<style>
+:root{
+  --bg:#05070d; --panel:rgba(17,24,39,.72); --panel-solid:#0e1422; --line:rgba(148,163,200,.16);
+  --text:#eef2ff; --muted:#a3aec8; --dim:#8590ab;
+  --go:#33e08a; --think:#ffc83d; --stop:#ff4d5e; --accent:#7c8cff;
+  --display:'Chakra Petch','Anuphan',system-ui,sans-serif; --body:'Anuphan',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:56px 56px;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 80%);opacity:.55;animation:grid 24s linear infinite}
+@keyframes grid{to{background-position:0 56px,56px 0}}
+.glow{position:fixed;width:520px;height:520px;border-radius:50%;filter:blur(120px);opacity:.18;pointer-events:none;z-index:0}
+.glow.g1{background:var(--stop);top:-180px;left:-160px}
+.glow.g2{background:var(--go);bottom:-220px;right:-160px}
+.wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:28px 24px 72px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:40px}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--display);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:14px;color:var(--muted)}
+.pill{display:flex;gap:6px;padding:8px 11px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03)}
+.pill i{width:10px;height:10px;border-radius:50%;display:block}
+.pill i:nth-child(1){background:var(--stop);box-shadow:0 0 10px var(--stop)}
+.pill i:nth-child(2){background:var(--think);box-shadow:0 0 10px var(--think)}
+.pill i:nth-child(3){background:var(--go);box-shadow:0 0 10px var(--go)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.ghost{background:transparent;border:1px solid var(--line);border-radius:999px;padding:9px 18px;color:var(--muted);font-size:15px;min-height:44px}
+.ghost:hover{color:var(--text);border-color:rgba(148,163,200,.4)}
+.cta{position:relative;border:0;border-radius:16px;padding:18px 34px;min-height:60px;font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:.04em;color:#05070d;background:var(--text);box-shadow:0 0 0 1px rgba(255,255,255,.2),0 10px 40px rgba(124,140,255,.35);transition:transform .2s ease,box-shadow .2s ease;display:inline-flex;align-items:center;gap:12px}
+.cta:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(255,255,255,.3),0 16px 50px rgba(124,140,255,.5)}
+.kbd{font-family:var(--display);font-size:12px;padding:2px 7px;border-radius:6px;border:1px solid currentColor;opacity:.7}
+.screen{display:none}
+.screen.on{display:block;animation:rise .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* intro */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:56px;align-items:center;min-height:62vh}
+.eyebrow{font-family:var(--display);font-weight:600;color:var(--accent);letter-spacing:.18em;text-transform:uppercase;font-size:14px;margin:0 0 18px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(44px,8vw,92px);line-height:.98;letter-spacing:-.01em;margin:0 0 24px}
+h1 .hl{background:linear-gradient(90deg,var(--stop),var(--think),var(--go));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(18px,2.2vw,22px);color:var(--muted);max-width:620px;margin:0 0 28px}
+.rule{display:flex;gap:14px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 22px;max-width:640px;margin-bottom:36px;backdrop-filter:blur(10px)}
+.rule svg{flex:none;margin-top:4px}
+.rule p{margin:0;font-size:16px;color:#cfd6ea}
+.meta{display:flex;gap:28px;flex-wrap:wrap;align-items:center}
+.meta span{color:var(--dim);font-size:15px}
+.meta b{font-family:var(--display);color:var(--text);font-size:22px;margin-right:6px}
+.join{display:flex;flex-direction:column;gap:12px;max-width:640px}
+.jl{font-weight:600;color:var(--muted);font-size:15px}
+.jrow{display:flex;gap:12px;flex-wrap:wrap}
+.jrow input{flex:1 1 260px;min-height:60px;border-radius:16px;border:1.5px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font:inherit;font-size:19px;padding:0 20px}
+.jrow input::placeholder{color:var(--dim)}
+.jrow input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(124,140,255,.25)}
+.sw{display:inline-flex;align-items:center;gap:12px;cursor:pointer;color:#cfd6ea;font-size:16px;min-height:44px}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw .tr{width:46px;height:26px;border-radius:999px;background:rgba(148,163,200,.25);position:relative;transition:background .2s;flex:none}
+.sw .tr::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw input:checked+.tr{background:var(--accent)}
+.sw input:checked+.tr::after{transform:translateX(20px)}
+.sw input:focus-visible+.tr{outline:3px solid var(--accent);outline-offset:3px}
+.player{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:15px}
+.player b{color:var(--text);font-weight:600;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.timer{display:flex;align-items:center;gap:14px;margin:-8px 0 26px}
+.timer .tb{flex:1;height:8px;border-radius:8px;background:rgba(148,163,200,.15);overflow:hidden}
+.timer .tb i{display:block;height:100%;width:100%;border-radius:8px;background:var(--go)}
+.timer .ts{font-family:var(--display);font-weight:700;font-size:22px;min-width:64px;text-align:right;font-variant-numeric:tabular-nums}
+.timer.warn .tb i{background:var(--think)}.timer.warn .ts{color:var(--think)}
+.timer.crit .tb i{background:var(--stop)}.timer.crit .ts{color:var(--stop)}
+.timer.stop .tb i{opacity:.4}
+.tower{justify-self:center;width:150px;padding:22px 0;border-radius:80px;background:linear-gradient(180deg,#151c2c,#0b101b);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:22px;box-shadow:inset 0 2px 0 rgba(255,255,255,.05),0 40px 80px rgba(0,0,0,.6)}
+.lamp{width:92px;height:92px;border-radius:50%;background:#1a2130;position:relative;box-shadow:inset 0 6px 14px rgba(0,0,0,.6)}
+.lamp::after{content:attr(data-l);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.1em;color:rgba(255,255,255,.18)}
+.lamp.s{animation:lamp-s 6s infinite}.lamp.t{animation:lamp-t 6s infinite}.lamp.g{animation:lamp-g 6s infinite}
+@keyframes lamp-s{0%,30%{background:var(--stop);box-shadow:0 0 40px var(--stop),0 0 90px rgba(255,77,94,.5)}34%,100%{background:#1a2130;box-shadow:inset 0 6px 14px rgba(0,0,0,.6)}}
+@keyframes lamp-t{0%,32%{background:#1a2130;box-shadow:inset 0 6px 14px rgba(0,0,0,.6)}36%,64%{background:var(--think);box-shadow:0 0 40px var(--think),0 0 90px rgba(255,200,61,.5)}68%,100%{background:#1a2130;box-shadow:inset 0 6px 14px rgba(0,0,0,.6)}}
+@keyframes lamp-g{0%,66%{background:#1a2130;box-shadow:inset 0 6px 14px rgba(0,0,0,.6)}70%,97%{background:var(--go);box-shadow:0 0 40px var(--go),0 0 90px rgba(51,224,138,.5)}100%{background:#1a2130}}
+.lamp.s::after,.lamp.t::after,.lamp.g::after{color:rgba(5,7,13,.55)}
+
+/* quiz */
+.hud{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:22px;flex-wrap:wrap}
+.segs{display:flex;gap:6px;flex:1;min-width:220px}
+.segs i{flex:1;height:6px;border-radius:6px;background:rgba(148,163,200,.18);transition:background .3s}
+.segs i.cur{background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.segs i.ok{background:var(--go)}.segs i.no{background:var(--stop)}
+.score{font-family:var(--display);font-weight:700;font-size:20px}
+.score small{color:var(--dim);font-weight:500;font-size:15px;margin-right:8px;font-family:var(--body)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,4vw,48px);backdrop-filter:blur(14px);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.qnum{font-family:var(--display);font-weight:600;color:var(--accent);letter-spacing:.04em;font-size:15px;margin:0 0 14px}
+.qtext{font-family:var(--body);font-weight:600;font-size:clamp(24px,3.4vw,36px);line-height:1.45;margin:0 0 36px;min-height:2.9em}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.opt{--c:var(--go);position:relative;background:rgba(255,255,255,.03);border:1.5px solid var(--line);border-radius:20px;padding:22px 18px;min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transition:transform .2s ease,border-color .2s ease,background .2s ease,opacity .2s}
+.opt[data-k="y"]{--c:var(--think)}.opt[data-k="r"]{--c:var(--stop)}
+.opt .dot{width:30px;height:30px;border-radius:50%;background:var(--c);box-shadow:0 0 18px var(--c)}
+.opt .lab{font-size:21px;font-weight:700}
+.opt .kbd{position:absolute;top:12px;right:14px;color:var(--dim)}
+.opt:not(:disabled):hover{transform:translateY(-3px);border-color:var(--c);background:rgba(255,255,255,.06)}
+.opt:disabled{cursor:default}
+.opt.pick{border-color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent)}
+.opt.ans{border:2px dashed var(--c)}
+.opt.fade{opacity:.35}
+.opt .tag{font-size:13px;font-weight:600;color:var(--c)}
+.reveal{margin-top:28px;border-radius:20px;padding:24px 26px;border:1px solid var(--line);background:rgba(5,7,13,.55);display:none}
+.reveal.on{display:block;animation:rise .45s cubic-bezier(.2,.8,.2,1)}
+.verdict{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.verdict strong{font-family:var(--display);font-size:24px}
+.verdict.ok strong{color:var(--go)}.verdict.no strong{color:#ff8a95}
+.chip{font-size:13px;font-weight:600;letter-spacing:.04em;padding:4px 12px;border-radius:999px;border:1px solid currentColor}
+.reveal p{margin:8px 0 0;color:#d5dcef}
+.reveal p b{color:var(--text)}
+.next{display:flex;justify-content:flex-end;margin-top:22px}
+
+/* result */
+.res-top{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;align-items:center}
+.ring{position:relative;width:200px;height:200px}
+.ring svg{transform:rotate(-90deg)}
+.ring .val{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--display)}
+.ring .val b{font-size:64px;line-height:1}
+.ring .val span{color:var(--dim);font-size:16px}
+.ring circle.p{transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,4vw,42px);line-height:1.15;margin:0 0 12px}
+.sec{margin-top:28px}
+.sec-h{font-family:var(--display);font-weight:600;color:var(--accent);letter-spacing:.05em;text-transform:uppercase;font-size:14px;margin:0 0 8px}
+.review{display:grid;gap:10px}
+.rv{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 18px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.rv .n{font-family:var(--display);color:var(--dim)}
+.rv .r{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;white-space:nowrap}
+.rv .r i{width:12px;height:12px;border-radius:50%;display:block}
+.rv .mark{font-size:13px;color:var(--dim);font-weight:500}
+.lights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.light{--c:var(--stop);border-radius:22px;padding:26px;background:color-mix(in srgb,var(--c) 9%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
+.light.t{--c:var(--think)}.light.g{--c:var(--go)}
+.light .hd{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.light .hd i{width:22px;height:22px;border-radius:50%;background:var(--c);box-shadow:0 0 18px var(--c);display:block}
+.light .hd b{font-family:var(--display);font-size:30px;letter-spacing:.06em;color:var(--c)}
+.light strong{display:block;font-size:18px;line-height:1.5;margin-bottom:6px}
+.light span{color:var(--muted);font-size:16px}
+.bonus{margin-top:28px;border-radius:24px;padding:30px;border:1px solid rgba(124,140,255,.35);background:rgba(124,140,255,.08)}
+.bonus h3{font-size:clamp(20px,2.6vw,26px);line-height:1.5;margin:6px 0 18px}
+.bonus .ans{display:none;background:rgba(5,7,13,.6);border-radius:16px;padding:20px 22px;color:#d5dcef}
+.bonus .ans.on{display:block;animation:rise .45s ease}
+.btnrow{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:36px}
+footer{margin-top:56px;text-align:center;color:var(--dim);font-size:14px}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;gap:36px;min-height:0}
+  .tower{flex-direction:row;width:auto;padding:16px 22px;border-radius:60px;order:-1;justify-self:start}
+  .lamp{width:58px;height:58px}.lamp::after{font-size:10px}
+  .opts,.lights{grid-template-columns:1fr}
+  .opt{min-height:72px;flex-direction:row;justify-content:flex-start;padding:16px 20px}
+  .opt .kbd{display:none}
+  .res-top{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .rv{grid-template-columns:28px minmax(0,1fr)}.rv .r{grid-column:2}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .lamp.s{background:var(--stop);box-shadow:0 0 40px var(--stop)}
+  .lamp.t{background:var(--think);box-shadow:0 0 40px var(--think)}
+  .lamp.g{background:var(--go);box-shadow:0 0 40px var(--go)}
+}
+</style>
+</head>
+<body>
+<div class="glow g1" aria-hidden="true"></div>
+<div class="glow g2" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><span class="pill" aria-hidden="true"><i></i><i></i><i></i></span>AI Safety Challenge</div>
+    <button class="ghost" id="restartTop" hidden>เริ่มใหม่</button>
+  </header>
+
+  <!-- INTRO -->
+  <section class="screen on" id="intro" aria-labelledby="t-intro">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Mini Game</p>
+        <h1 id="t-intro">Can I Put This<br>into <span class="hl">AI?</span></h1>
+        <p class="lead">8 สถานการณ์จากการทำงานในองค์กร ข้อมูลแบบนี้ใส่ AI ได้หรือไม่? เลือก <b style="color:var(--go)">ใช้ได้</b> <b style="color:var(--think)">ระวัง</b> หรือ <b style="color:var(--stop)">ไม่ควร</b> แล้วดูเฉลยพร้อมเหตุผลทันที</p>
+        <div class="rule">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7c8cff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          <p><b>กติกา:</b> ทุกข้อเป็นการใช้ Generative AI ทั่วไป เช่น ChatGPT หรือ Gemini ที่ยังไม่ได้รับการรับรองจากบริษัทสำหรับประมวลผลข้อมูลที่เป็นความลับโดยเฉพาะ</p>
+        </div>
+        <form class="join" id="joinForm" autocomplete="off">
+          <label for="pname" class="jl">ชื่อผู้เล่น</label>
+          <div class="jrow">
+            <input id="pname" name="pname" type="text" maxlength="40" placeholder="พิมพ์ชื่อหรือชื่อเล่นของคุณ" required>
+            <button class="cta" id="start" type="submit">เริ่มเล่น <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+          <div class="meta">
+            <label class="sw"><input type="checkbox" id="useTimer" checked><span class="tr" aria-hidden="true"></span>จับเวลาข้อละ 20 วินาที</label>
+            <span><b>8</b>สถานการณ์</span>
+          </div>
+        </form>
+      </div>
+      <div class="tower" aria-hidden="true">
+        <div class="lamp s" data-l="STOP"></div>
+        <div class="lamp t" data-l="THINK"></div>
+        <div class="lamp g" data-l="GO"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="screen" id="quiz" aria-label="แบบทดสอบ">
+    <div class="hud">
+      <div class="player"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><b id="pnameShow"></b></div>
+      <div class="segs" id="segs" aria-hidden="true"></div>
+      <div class="score" aria-live="polite"><small>คะแนน</small><span id="score">0</span> / 8</div>
+    </div>
+    <div class="card">
+      <p class="qnum" id="qnum">สถานการณ์ 01 / 08</p>
+      <div class="timer" id="timer" role="timer" aria-label="เวลาที่เหลือ"><div class="tb"><i id="tbar"></i></div><span class="ts" id="tsec">20</span></div>
+      <h2 class="qtext" id="qtext" tabindex="-1"></h2>
+      <div class="opts" id="opts" role="group" aria-label="เลือกคำตอบ"></div>
+      <div class="reveal" id="reveal" role="status" aria-live="polite"></div>
+      <div class="next" id="nextWrap" hidden>
+        <button class="cta" id="next">ข้อถัดไป <span class="kbd">Enter</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section class="screen" id="result" aria-labelledby="t-res">
+    <div class="card">
+      <div class="res-top">
+        <div class="ring">
+          <svg width="200" height="200" viewBox="0 0 200 200" aria-hidden="true">
+            <circle cx="100" cy="100" r="86" fill="none" stroke="rgba(148,163,200,.15)" stroke-width="14"/>
+            <circle class="p" id="ringP" cx="100" cy="100" r="86" fill="none" stroke="#33e08a" stroke-width="14" stroke-linecap="round" stroke-dasharray="540.35" stroke-dashoffset="540.35"/>
+          </svg>
+          <div class="val"><b id="resScore">0</b><span>จาก 8 ข้อ</span></div>
+        </div>
+        <div>
+          <p class="sec-h">ผลการเล่นของ <span id="resName" style="color:var(--text);letter-spacing:.02em;text-transform:none"></span></p>
+          <h2 id="t-res"></h2>
+          <p id="resText" style="color:var(--muted);margin:0;font-size:18px"></p>
+        </div>
+      </div>
+      <div class="sec">
+        <p class="sec-h">ทบทวนคำตอบ</p>
+        <div class="review" id="review"></div>
+      </div>
+    </div>
+
+    <div class="sec" style="margin-top:44px">
+      <p class="sec-h">Key Takeaway</p>
+      <h2 style="margin-bottom:4px">AI Data Traffic Light</h2>
+      <p style="color:var(--muted);margin:0;font-size:19px">คิดก่อนส่งข้อมูลให้ AI</p>
+      <div class="lights">
+        <div class="light"><div class="hd"><i></i><b>STOP</b></div><strong>ข้อมูลลับและข้อมูลด้านความปลอดภัย</strong><span>ไม่ส่งเข้า AI ทั่วไปโดยพลการ</span></div>
+        <div class="light t"><div class="hd"><i></i><b>THINK</b></div><strong>ข้อมูลภายในและข้อมูลลูกค้า</strong><span>ตรวจสอบสิทธิและลดการเปิดเผยข้อมูลก่อน</span></div>
+        <div class="light g"><div class="hd"><i></i><b>GO</b></div><strong>ข้อมูลสาธารณะและข้อมูลสมมติ</strong><span>ใช้งานได้ภายใต้นโยบายองค์กร</span></div>
+      </div>
+    </div>
+
+    <div class="bonus">
+      <p class="sec-h">คำถามชวนคิด</p>
+      <h3>ถ้าเราใช้ ChatGPT Plus แบบเสียเงิน เฉลยทั้ง 8 ข้อจะเปลี่ยนไปหรือไม่?</h3>
+      <button class="ghost" id="bonusBtn" style="color:var(--text)">ดูเฉลย</button>
+      <div class="ans" id="bonusAns" role="status"><b style="color:var(--text)">ไม่เปลี่ยนโดยอัตโนมัติ</b> เพราะการเสียเงินซื้อบริการ AI ไม่ได้หมายความว่าเราสามารถนำข้อมูลความลับทุกประเภทเข้าไปประมวลผลได้ ต้องพิจารณานโยบายข้อมูลของผู้ให้บริการ การตั้งค่าความเป็นส่วนตัว เงื่อนไขสัญญา และนโยบายขององค์กรร่วมด้วย</div>
+    </div>
+
+    <div class="btnrow"><button class="cta" id="again">เล่นอีกครั้ง</button></div>
+  </section>
+
+  <footer>AI Safety Challenge · คิดก่อนส่งข้อมูลให้ AI</footer>
+</div>
+
+<script>
+const OPTS=[
+  {k:'g',label:'ใช้ได้',name:'สีเขียว · ใช้ได้',color:'var(--go)'},
+  {k:'y',label:'ระวัง',name:'สีเหลือง · ระวัง',color:'var(--think)'},
+  {k:'r',label:'ไม่ควร',name:'สีแดง · ไม่ควร',color:'var(--stop)'}
+];
+const QS=[
+  {text:'นำข้อมูลจากเว็บไซต์บริษัทมาให้ AI ช่วยเขียน Facebook Caption',a:'g',cat:'Public Information',
+   reason:'เป็นข้อมูลที่บริษัทเผยแพร่ต่อสาธารณะแล้ว บุคคลทั่วไปสามารถเข้าถึงได้ จึงมีความเสี่ยงด้านการเปิดเผยความลับค่อนข้างต่ำ',
+   safeLabel:'ข้อควรระวัง',safe:'ตรวจสอบว่า AI ไม่แต่งเติมคุณสมบัติสินค้า ตัวเลขประสิทธิภาพ หรือมาตรฐานรับรองที่ไม่มีอยู่จริง'},
+  {text:'นำใบเสนอราคาจริงที่มีต้นทุนและกำไรของบริษัทให้ AI ช่วยวิเคราะห์',a:'r',cat:'Business Confidential Information',
+   reason:'ต้นทุน กำไร ราคาขาย และกลยุทธ์การกำหนดราคา เป็นข้อมูลที่อาจส่งผลต่อความสามารถในการแข่งขันของบริษัท หากถูกเปิดเผยอาจทำให้บริษัทเสียเปรียบทางธุรกิจ',
+   safeLabel:'วิธีที่ปลอดภัยกว่า',safe:'ใช้ข้อมูลตัวเลขสมมติ ให้ AI ช่วยออกแบบสูตรหรือวิธีวิเคราะห์ แล้วนำมาคำนวณกับข้อมูลจริงภายในระบบของบริษัท'},
+  {text:'นำรายงานการประชุมภายในบริษัทให้ AI ช่วยสรุป',a:'y',cat:'Internal Information',
+   reason:'รายงานการประชุมแต่ละครั้งมีระดับความลับแตกต่างกัน อาจมีข้อมูลเกี่ยวกับแผนธุรกิจ ปัญหาภายใน ลูกค้า โครงการ หรือการตัดสินใจของผู้บริหาร',
+   safeLabel:'วิธีที่ปลอดภัยกว่า',safe:'ตรวจสอบเนื้อหาและสิทธิในการเปิดเผยข้อมูลก่อน ลบรายละเอียดที่ไม่จำเป็น และใช้เครื่องมือที่องค์กรอนุมัติ หากเป็นการประชุมเกี่ยวกับกลยุทธ์หรือข้อมูลลับ ให้จัดเป็นสีแดง'},
+  {text:'นำภาพจากจุดตรวจรักษาความปลอดภัยจริงของลูกค้าที่ไม่ได้รับอนุญาตไปสร้างวิดีโอ',a:'r',cat:'Security-Sensitive Information',
+   reason:'ภาพอาจเปิดเผยตำแหน่งอุปกรณ์ ลักษณะพื้นที่ ระบบรักษาความปลอดภัย ข้อมูลของลูกค้า หรือรายละเอียดการปฏิบัติงานที่ไม่ควรเปิดเผย รวมถึงอาจขัดต่อข้อตกลงกับลูกค้า',
+   safeLabel:'วิธีที่ปลอดภัยกว่า',safe:'ใช้ภาพสินค้าที่ได้รับอนุญาต ภาพประชาสัมพันธ์ หรือสร้างภาพสถานการณ์จำลองด้วย AI โดยไม่อ้างอิงรายละเอียดสถานที่จริง'},
+  {text:'สร้างข้อมูลลูกค้าสมมติเพื่อให้ AI ช่วยร่างอีเมลติดตามงาน',a:'g',cat:'Synthetic Data',
+   reason:'เป็นข้อมูลที่สร้างขึ้นเพื่อจำลองสถานการณ์ ไม่ใช่ข้อมูลของลูกค้าจริง จึงลดความเสี่ยงจากการเปิดเผยข้อมูลส่วนบุคคลและความลับทางธุรกิจ',
+   safeLabel:'แนวทางที่แนะนำ',safe:'ใช้ข้อความแทนข้อมูลจริง เช่น [ชื่อลูกค้า] [ชื่อโครงการ] [วันที่ส่งมอบ] แล้วเติมข้อมูลจริงภายหลัง'},
+  {text:'นำรายชื่อพนักงานพร้อมเงินเดือนจริงไปให้ AI ทั่วไปช่วยวิเคราะห์',a:'r',cat:'Personal & Confidential Data',
+   reason:'ชื่อพนักงานและเงินเดือนเป็นข้อมูลส่วนบุคคล อีกทั้งเงินเดือนยังเป็นข้อมูลที่องค์กรควรรักษาความลับ การส่งข้อมูลไปยังบริการ AI ต้องพิจารณาข้อกำหนดด้าน PDPA วัตถุประสงค์ และสิทธิในการประมวลผลข้อมูล',
+   safeLabel:'วิธีที่ปลอดภัยกว่า',safe:'ใช้ข้อมูลสมมติ หรือข้อมูลสถิติแบบภาพรวมที่ไม่สามารถย้อนกลับไประบุตัวบุคคลได้'},
+  {text:'นำอีเมลของลูกค้ามาให้ AI ช่วยร่างคำตอบ',a:'y',cat:'Customer Information',
+   reason:'อีเมลอาจประกอบด้วยชื่อ เบอร์โทรศัพท์ ที่อยู่อีเมล รายละเอียดโครงการ ข้อร้องเรียน หรือข้อมูลความลับของลูกค้า ขึ้นอยู่กับเนื้อหาของอีเมลแต่ละฉบับ',
+   safeLabel:'วิธีที่ปลอดภัยกว่า',safe:'สรุปเฉพาะประเด็นที่ต้องการตอบโดยไม่เปิดเผยตัวตนของลูกค้าและรายละเอียดที่เป็นความลับ แล้วให้ AI ช่วยเรียบเรียงข้อความ'},
+  {text:'ส่ง Password และ API Key ให้ AI ช่วยตรวจสอบการเชื่อมต่อระบบ',a:'r',cat:'Security Credentials',
+   reason:'Password และ API Key เปรียบเสมือนกุญแจสำหรับเข้าสู่ระบบ หากรั่วไหลอาจนำไปสู่การเข้าถึงระบบโดยไม่ได้รับอนุญาต การขโมยข้อมูล หรือค่าใช้จ่ายจากการใช้บริการโดยบุคคลอื่น',
+   safeLabel:'วิธีที่ปลอดภัยกว่า',safe:'ใช้ข้อความสมมติ เช่น YOUR_API_KEY หรือ YOUR_PASSWORD พร้อมส่งเฉพาะ Error Message ที่ตรวจสอบและลบข้อมูลสำคัญแล้ว หากเผลอส่งรหัสจริง ควรรีบเปลี่ยนหรือเพิกถอนรหัสและแจ้งผู้ดูแลระบบ'}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const opt=k=>OPTS.find(o=>o.k===k);
+let i=0,picks=[],player='',useTimer=true,tStart=0,tInt=null;
+const LIMIT=20;
+function stopTimer(){if(tInt){clearInterval(tInt);tInt=null}$('timer').classList.add('stop')}
+function tick(){
+  const left=Math.max(0,LIMIT-(Date.now()-tStart)/1000);
+  $('tbar').style.width=(left/LIMIT*100)+'%';
+  $('tsec').textContent=Math.ceil(left);
+  const t=$('timer');t.classList.toggle('warn',left<=10&&left>5);t.classList.toggle('crit',left<=5);
+  if(left<=0)answer('to');
+}
+function startTimer(){
+  stopTimer();
+  const t=$('timer');t.hidden=!useTimer;
+  if(!useTimer)return;
+  t.classList.remove('stop','warn','crit');
+  tStart=Date.now();tick();tInt=setInterval(tick,200);
+}
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));
+  $('restartTop').hidden=id==='intro';
+  window.scrollTo({top:0,behavior:'instant'});
+}
+function score(){return picks.filter((p,n)=>p===QS[n].a).length}
+function renderSegs(){
+  $('segs').innerHTML=QS.map((q,n)=>{
+    let c='';
+    if(picks[n]!==undefined)c=picks[n]===q.a?'ok':'no';
+    else if(n===i)c='cur';
+    return '<i class="'+c+'"></i>';
+  }).join('');
+  $('score').textContent=score();
+}
+function renderQ(){
+  const q=QS[i],p=picks[i],done=p!==undefined;
+  $('qnum').textContent='สถานการณ์ '+String(i+1).padStart(2,'0')+' / 08';
+  $('qtext').textContent=q.text;
+  $('opts').innerHTML=OPTS.map((o,n)=>{
+    let cls='opt',tag='';
+    if(done){
+      if(o.k===p)cls+=' pick',tag=p===q.a?'ถูกต้อง':'คำตอบของคุณ';
+      else if(o.k===q.a)cls+=' ans',tag='เฉลย';
+      else cls+=' fade';
+    }
+    return '<button class="'+cls+'" data-k="'+o.k+'" '+(done?'disabled':'')+' aria-pressed="'+(o.k===p)+'"><span class="kbd">'+(n+1)+'</span><span class="dot" aria-hidden="true"></span><span class="lab">'+o.label+'</span>'+(tag?'<span class="tag">'+tag+'</span>':'')+'</button>';
+  }).join('');
+  const rv=$('reveal');
+  if(done){
+    const ok=p===q.a,a=opt(q.a);
+    const head=ok?'ถูกต้อง!':(p==='to'?'หมดเวลา! — คำตอบคือ ':'ยังไม่ใช่ — คำตอบคือ ')+a.name;
+    rv.innerHTML='<div class="verdict '+(ok?'ok':'no')+'"><strong>'+(ok?'ถูกต้อง!':head)+'</strong><span class="chip" style="color:'+a.color+'">'+esc(q.cat)+'</span></div>'+
+      '<p><b>เหตุผล:</b> '+esc(q.reason)+'</p><p><b>'+esc(q.safeLabel)+':</b> '+esc(q.safe)+'</p>';
+    rv.classList.add('on');
+    $('nextWrap').hidden=false;
+    $('next').firstChild.textContent=i===QS.length-1?'ดูผลลัพธ์ ':'ข้อถัดไป ';
+  }else{rv.classList.remove('on');rv.innerHTML='';$('nextWrap').hidden=true}
+  renderSegs();
+}
+function answer(k){
+  if(picks[i]!==undefined)return;
+  stopTimer();
+  picks[i]=k;renderQ();
+  setTimeout(()=>$('next').focus({preventScroll:true}),50);
+}
+function next(){
+  if(picks[i]===undefined)return;
+  if(i<QS.length-1){i++;renderQ();startTimer();$('qtext').focus({preventScroll:true});window.scrollTo({top:0,behavior:'smooth'})}
+  else result();
+}
+function result(){
+  const s=score();
+  $('resScore').textContent=s;
+  let t='ลองทบทวนอีกครั้ง',x='กลับไปดูหลัก AI Data Traffic Light ด้านล่าง แล้วลองเล่นใหม่อีกครั้ง';
+  if(s===8){t='ยอดเยี่ยม! คุณคือ AI Safety Champion';x='ตอบถูกครบทุกข้อ คุณแยกได้ชัดเจนว่าข้อมูลแบบไหนใส่ใน AI ได้ และแบบไหนต้องระวัง'}
+  else if(s>=6){t='เก่งมาก เกือบครบแล้ว';x='เข้าใจหลักการเป็นอย่างดี ลองย้อนดูข้อที่พลาดว่าข้อมูลส่วนไหนทำให้ต้องระวังมากขึ้น'}
+  else if(s>=4){t='มาถูกทางแล้ว';x='ยังมีบางสถานการณ์ที่ต้องแยกให้ชัดขึ้น ลองอ่านเหตุผลในแต่ละข้อ แล้วเล่นใหม่อีกรอบ'}
+  $('t-res').textContent=t;$('resText').textContent=x;$('resName').textContent=player;
+  $('review').innerHTML=QS.map((q,n)=>{
+    const a=opt(q.a),ok=picks[n]===q.a;
+    const mk=ok?'✓ ตอบถูก':(picks[n]==='to'?'✗ หมดเวลา':'✗ ตอบ'+opt(picks[n]).label);
+    return '<div class="rv"><span class="n">'+String(n+1).padStart(2,'0')+'</span><span>'+esc(q.text)+'</span><span class="r"><i style="background:'+a.color+'"></i>'+a.label+' <span class="mark">'+mk+'</span></span></div>';
+  }).join('');
+  $('bonusAns').classList.remove('on');$('bonusBtn').hidden=false;
+  const ring=$('ringP');ring.style.stroke=s>=6?'#33e08a':s>=4?'#ffc83d':'#ff4d5e';
+  ring.style.strokeDashoffset=540.35;
+  show('result');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{ring.style.strokeDashoffset=540.35*(1-s/8)}));
+}
+function start(){i=0;picks=[];$('pnameShow').textContent=player;renderQ();show('quiz');startTimer();$('qtext').focus({preventScroll:true})}
+
+$('joinForm').onsubmit=e=>{
+  e.preventDefault();
+  const v=$('pname').value.trim();
+  if(!v){$('pname').focus();return}
+  player=v;useTimer=$('useTimer').checked;start();
+};
+$('again').onclick=start;
+$('restartTop').onclick=()=>{stopTimer();i=0;picks=[];show('intro');$('pname').focus()};
+$('next').onclick=next;
+$('opts').onclick=e=>{const b=e.target.closest('.opt');if(b&&!b.disabled)answer(b.dataset.k)};
+$('bonusBtn').onclick=()=>{$('bonusAns').classList.add('on');$('bonusBtn').hidden=true};
+document.addEventListener('keydown',e=>{
+  if(!$('quiz').classList.contains('on')||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(['1','2','3'].includes(e.key)&&picks[i]===undefined){answer(OPTS[+e.key-1].k)}
+  else if(e.key==='Enter'&&picks[i]!==undefined&&document.activeElement!==$('next')){e.preventDefault();next()}
+});
+</script>
+</body>
+</html>
