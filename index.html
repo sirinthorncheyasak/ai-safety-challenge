@@ -83,6 +83,26 @@ h1 .hl{background:linear-gradient(90deg,var(--stop),var(--think),var(--go));-web
 .timer.warn .tb i{background:var(--think)}.timer.warn .ts{color:var(--think)}
 .timer.crit .tb i{background:var(--stop)}.timer.crit .ts{color:var(--stop)}
 .timer.stop .tb i{opacity:.4}
+.softnote{margin:0 0 4px;color:var(--muted);font-size:15px}
+footer a.quiet{color:var(--dim);text-decoration:none;margin-left:6px;padding:4px 6px}
+footer a.quiet:hover{color:var(--muted)}
+footer a.quiet.show{margin-left:12px;text-decoration:underline}
+.modeb{margin-left:6px;font-family:var(--body);letter-spacing:0;text-transform:none;font-size:13px;font-weight:600;color:#05070d;background:var(--think);padding:3px 10px;border-radius:999px}
+.hostnote{margin:0 0 6px;background:rgba(255,200,61,.1);border:1px solid rgba(255,200,61,.35);border-radius:14px;padding:12px 16px;color:#f3e3b5;font-size:16px}
+.hostnote b{color:#ffe08a}
+.segs i.done{background:var(--accent);opacity:.75}
+.opt.host:disabled{opacity:1}
+.verdict.saved strong{color:var(--accent)}
+.qtext:focus{outline:none}
+.next{gap:12px}
+details.rv{display:block;padding:0}
+details.rv summary{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 18px;cursor:pointer;list-style:none}
+details.rv summary::-webkit-details-marker{display:none}
+details.rv summary:focus-visible{outline:3px solid var(--accent);outline-offset:-3px;border-radius:14px}
+details.rv[open]{border-color:rgba(124,140,255,.4)}
+.rv-body{padding:0 18px 16px 66px;color:#d5dcef;font-size:15.5px}
+.rv-body p{margin:6px 0 0}.rv-body b{color:var(--text)}
+.rvhint{color:var(--dim);font-size:14px;margin:0 0 10px}
 .tower{justify-self:center;width:150px;padding:22px 0;border-radius:80px;background:linear-gradient(180deg,#151c2c,#0b101b);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:22px;box-shadow:inset 0 2px 0 rgba(255,255,255,.05),0 40px 80px rgba(0,0,0,.6)}
 .lamp{width:92px;height:92px;border-radius:50%;background:#1a2130;position:relative;box-shadow:inset 0 6px 14px rgba(0,0,0,.6)}
 .lamp::after{content:attr(data-l);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.1em;color:rgba(255,255,255,.18)}
@@ -158,6 +178,7 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,4vw,42px);lin
 footer{margin-top:56px;text-align:center;color:var(--dim);font-size:14px}
 
 @media (max-width:760px){
+  details.rv summary{grid-template-columns:28px minmax(0,1fr)}details.rv summary .r{grid-column:2}.rv-body{padding-left:60px}
   .hero{grid-template-columns:1fr;gap:36px;min-height:0}
   .tower{flex-direction:row;width:auto;padding:16px 22px;border-radius:60px;order:-1;justify-self:start}
   .lamp{width:58px;height:58px}.lamp::after{font-size:10px}
@@ -180,7 +201,7 @@ footer{margin-top:56px;text-align:center;color:var(--dim);font-size:14px}
 <div class="glow g2" aria-hidden="true"></div>
 <div class="wrap">
   <header class="top">
-    <div class="brand"><span class="pill" aria-hidden="true"><i></i><i></i><i></i></span>AI Safety Challenge</div>
+    <div class="brand"><span class="pill" aria-hidden="true"><i></i><i></i><i></i></span>AI Safety Challenge<span class="modeb" id="modeBadge" hidden></span></div>
     <button class="ghost" id="restartTop" hidden>เริ่มใหม่</button>
   </header>
 
@@ -190,19 +211,22 @@ footer{margin-top:56px;text-align:center;color:var(--dim);font-size:14px}
       <div>
         <p class="eyebrow">Mini Game</p>
         <h1 id="t-intro">Can I Put This<br>into <span class="hl">AI?</span></h1>
-        <p class="lead">8 สถานการณ์จากการทำงานในองค์กร ข้อมูลแบบนี้ใส่ AI ได้หรือไม่? เลือก <b style="color:var(--go)">ใช้ได้</b> <b style="color:var(--think)">ระวัง</b> หรือ <b style="color:var(--stop)">ไม่ควร</b> แล้วดูเฉลยพร้อมเหตุผลทันที</p>
+        <p class="lead">8 สถานการณ์จากการทำงานในองค์กร ข้อมูลแบบนี้ใส่ AI ได้หรือไม่? เลือก <b style="color:var(--go)">ใช้ได้</b> <b style="color:var(--think)">ระวัง</b> หรือ <b style="color:var(--stop)">ไม่ควร</b> <span id="leadEnd">แล้วดูเฉลยพร้อมเหตุผลทันที</span></p>
         <div class="rule">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7c8cff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
           <p><b>กติกา:</b> ทุกข้อเป็นการใช้ Generative AI ทั่วไป เช่น ChatGPT หรือ Gemini ที่ยังไม่ได้รับการรับรองจากบริษัทสำหรับประมวลผลข้อมูลที่เป็นความลับโดยเฉพาะ</p>
         </div>
         <form class="join" id="joinForm" autocomplete="off">
-          <label for="pname" class="jl">ชื่อผู้เล่น</label>
+          
+          <p class="hostnote" id="hostNote" hidden>ฉายหน้านี้บนจอ แล้วกด <b>เปิดเฉลย</b> ทีละข้อ (Enter หรือ → ไปต่อ, ← ย้อนกลับ)</p>
+          <p class="softnote" id="revealNote" hidden>ตอบให้ครบ 8 ข้อ แล้วเราจะเฉลยพร้อมกันทั้งห้องค่ะ</p>
+          <label for="pname" class="jl" id="nameLabel">ชื่อผู้เล่น</label>
           <div class="jrow">
-            <input id="pname" name="pname" type="text" maxlength="40" placeholder="พิมพ์ชื่อหรือชื่อเล่นของคุณ" required>
-            <button class="cta" id="start" type="submit">เริ่มเล่น <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <span id="nameField" style="display:contents"><input id="pname" name="pname" type="text" maxlength="40" placeholder="พิมพ์ชื่อหรือชื่อเล่นของคุณ" required></span>
+            <button class="cta" id="start" type="submit"><span id="startLabel">เริ่มเล่น</span> <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
           </div>
           <div class="meta">
-            <label class="sw"><input type="checkbox" id="useTimer" checked><span class="tr" aria-hidden="true"></span>จับเวลาข้อละ 20 วินาที</label>
+            <label class="sw" id="timerSwitch"><input type="checkbox" id="useTimer" checked><span class="tr" aria-hidden="true"></span>จับเวลาข้อละ 20 วินาที</label>
             <span><b>8</b>สถานการณ์</span>
           </div>
         </form>
@@ -218,9 +242,9 @@ footer{margin-top:56px;text-align:center;color:var(--dim);font-size:14px}
   <!-- QUIZ -->
   <section class="screen" id="quiz" aria-label="แบบทดสอบ">
     <div class="hud">
-      <div class="player"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><b id="pnameShow"></b></div>
+      <div class="player" id="playerBox"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><b id="pnameShow"></b></div>
       <div class="segs" id="segs" aria-hidden="true"></div>
-      <div class="score" aria-live="polite"><small>คะแนน</small><span id="score">0</span> / 8</div>
+      <div class="score" id="scoreBox" aria-live="polite"><small>คะแนน</small><span id="score">0</span> / 8</div>
     </div>
     <div class="card">
       <p class="qnum" id="qnum">สถานการณ์ 01 / 08</p>
@@ -229,14 +253,26 @@ footer{margin-top:56px;text-align:center;color:var(--dim);font-size:14px}
       <div class="opts" id="opts" role="group" aria-label="เลือกคำตอบ"></div>
       <div class="reveal" id="reveal" role="status" aria-live="polite"></div>
       <div class="next" id="nextWrap" hidden>
+        <button class="ghost" id="prev" hidden>← ย้อนกลับ</button>
         <button class="cta" id="next">ข้อถัดไป <span class="kbd">Enter</span></button>
       </div>
     </div>
   </section>
 
+  <!-- WAIT (class mode) -->
+  <section class="screen" id="wait" aria-labelledby="t-wait">
+    <div class="card" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:56px;padding-bottom:56px">
+      <div class="pill" aria-hidden="true" style="padding:12px 16px"><i></i><i></i><i></i></div>
+      <p class="sec-h" style="margin:8px 0 0">ส่งคำตอบครบแล้ว</p>
+      <h2 id="t-wait" style="margin:0">ขอบคุณค่ะ <span id="waitName"></span></h2>
+      <p style="color:var(--muted);margin:0;font-size:19px;max-width:520px">รอวิทยากรเฉลยบนจอทีละข้อ แล้วค่อยกดดูคะแนนของตัวเองพร้อมกันนะคะ</p>
+      <button class="cta" id="seeResult" style="margin-top:16px">ดูคะแนนและเฉลย</button>
+    </div>
+  </section>
+
   <!-- RESULT -->
   <section class="screen" id="result" aria-labelledby="t-res">
-    <div class="card">
+    <div class="card" id="scoreCard">
       <div class="res-top">
         <div class="ring">
           <svg width="200" height="200" viewBox="0 0 200 200" aria-hidden="true">
@@ -253,11 +289,12 @@ footer{margin-top:56px;text-align:center;color:var(--dim);font-size:14px}
       </div>
       <div class="sec">
         <p class="sec-h">ทบทวนคำตอบ</p>
+        <p class="rvhint">แตะแต่ละข้อเพื่อดูเหตุผลและวิธีที่ปลอดภัยกว่า</p>
         <div class="review" id="review"></div>
       </div>
     </div>
 
-    <div class="sec" style="margin-top:44px">
+    <div class="sec" style="margin-top:44px" id="takeaway">
       <p class="sec-h">Key Takeaway</p>
       <h2 style="margin-bottom:4px">AI Data Traffic Light</h2>
       <p style="color:var(--muted);margin:0;font-size:19px">คิดก่อนส่งข้อมูลให้ AI</p>
@@ -278,7 +315,7 @@ footer{margin-top:56px;text-align:center;color:var(--dim);font-size:14px}
     <div class="btnrow"><button class="cta" id="again">เล่นอีกครั้ง</button></div>
   </section>
 
-  <footer>AI Safety Challenge · คิดก่อนส่งข้อมูลให้ AI</footer>
+  <footer>AI Safety Challenge · คิดก่อนส่งข้อมูลให้ AI<a class="quiet show" id="hostLink" href="?mode=host">สำหรับวิทยากร</a><a class="quiet show" id="playerLink" href="./" hidden>กลับหน้าผู้เล่น</a></footer>
 </div>
 
 <script>
@@ -316,7 +353,9 @@ const QS=[
 const $=id=>document.getElementById(id);
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const opt=k=>OPTS.find(o=>o.k===k);
-let i=0,picks=[],player='',useTimer=true,tStart=0,tInt=null;
+const MODE=new URLSearchParams(location.search).get('mode');
+let HOST=MODE==='host',CLASS=!HOST;
+let i=0,picks=[],shown=[],player='',useTimer=!HOST,tStart=0,tInt=null;
 const LIMIT=20;
 function stopTimer(){if(tInt){clearInterval(tInt);tInt=null}$('timer').classList.add('stop')}
 function tick(){
@@ -343,82 +382,147 @@ function score(){return picks.filter((p,n)=>p===QS[n].a).length}
 function renderSegs(){
   $('segs').innerHTML=QS.map((q,n)=>{
     let c='';
-    if(picks[n]!==undefined)c=picks[n]===q.a?'ok':'no';
+    if(HOST){c=n===i?'cur':(n<i||shown[n]?'done':'')}
+    else if(picks[n]!==undefined)c=CLASS?'done':(picks[n]===q.a?'ok':'no');
     else if(n===i)c='cur';
     return '<i class="'+c+'"></i>';
   }).join('');
   $('score').textContent=score();
 }
+function revealHTML(q,head,ok){
+  const a=opt(q.a);
+  return '<div class="verdict '+(ok?'ok':'no')+'"><strong>'+head+'</strong><span class="chip" style="color:'+a.color+'">'+esc(q.cat)+'</span></div>'+
+    '<p><b>เหตุผล:</b> '+esc(q.reason)+'</p><p><b>'+esc(q.safeLabel)+':</b> '+esc(q.safe)+'</p>';
+}
+function optHTML(o,n,cls,tag,disabled,pressed){
+  return '<button class="'+cls+'" data-k="'+o.k+'" '+(disabled?'disabled':'')+' aria-pressed="'+pressed+'"><span class="kbd">'+(n+1)+'</span><span class="dot" aria-hidden="true"></span><span class="lab">'+o.label+'</span>'+(tag?'<span class="tag">'+tag+'</span>':'')+'</button>';
+}
 function renderQ(){
-  const q=QS[i],p=picks[i],done=p!==undefined;
+  const q=QS[i],p=picks[i],done=p!==undefined,last=i===QS.length-1;
   $('qnum').textContent='สถานการณ์ '+String(i+1).padStart(2,'0')+' / 08';
   $('qtext').textContent=q.text;
+  const rv=$('reveal');
+  $('prev').hidden=!(HOST&&i>0);
+  if(HOST){
+    const on=!!shown[i];
+    $('opts').innerHTML=OPTS.map((o,n)=>{
+      let cls='opt host',tag='';
+      if(on){if(o.k===q.a)cls+=' pick',tag='เฉลย';else cls+=' fade'}
+      return optHTML(o,n,cls,tag,true,false);
+    }).join('');
+    if(on){rv.innerHTML=revealHTML(q,'คำตอบคือ '+opt(q.a).name,true);rv.classList.add('on')}
+    else{rv.classList.remove('on');rv.innerHTML=''}
+    $('nextWrap').hidden=false;
+    $('next').firstChild.textContent=on?(last?'สรุปบทเรียน ':'ข้อถัดไป '):'เปิดเฉลย ';
+    renderSegs();return;
+  }
   $('opts').innerHTML=OPTS.map((o,n)=>{
     let cls='opt',tag='';
     if(done){
-      if(o.k===p)cls+=' pick',tag=p===q.a?'ถูกต้อง':'คำตอบของคุณ';
+      if(CLASS){if(o.k===p)cls+=' pick',tag='คำตอบของคุณ';else cls+=' fade'}
+      else if(o.k===p)cls+=' pick',tag=p===q.a?'ถูกต้อง':'คำตอบของคุณ';
       else if(o.k===q.a)cls+=' ans',tag='เฉลย';
       else cls+=' fade';
     }
-    return '<button class="'+cls+'" data-k="'+o.k+'" '+(done?'disabled':'')+' aria-pressed="'+(o.k===p)+'"><span class="kbd">'+(n+1)+'</span><span class="dot" aria-hidden="true"></span><span class="lab">'+o.label+'</span>'+(tag?'<span class="tag">'+tag+'</span>':'')+'</button>';
+    return optHTML(o,n,cls,tag,done,o.k===p);
   }).join('');
-  const rv=$('reveal');
   if(done){
-    const ok=p===q.a,a=opt(q.a);
-    const head=ok?'ถูกต้อง!':(p==='to'?'หมดเวลา! — คำตอบคือ ':'ยังไม่ใช่ — คำตอบคือ ')+a.name;
-    rv.innerHTML='<div class="verdict '+(ok?'ok':'no')+'"><strong>'+(ok?'ถูกต้อง!':head)+'</strong><span class="chip" style="color:'+a.color+'">'+esc(q.cat)+'</span></div>'+
-      '<p><b>เหตุผล:</b> '+esc(q.reason)+'</p><p><b>'+esc(q.safeLabel)+':</b> '+esc(q.safe)+'</p>';
+    if(CLASS){
+      rv.innerHTML='<div class="verdict saved"><strong>'+(p==='to'?'หมดเวลา — ข้อนี้ไม่ได้ตอบ':'บันทึกคำตอบแล้ว')+'</strong></div><p>เฉลยพร้อมเหตุผลจะเปิดหลังเล่นครบ 8 ข้อ รอวิทยากรเฉลยบนจอนะคะ</p>';
+    }else{
+      const ok=p===q.a;
+      rv.innerHTML=revealHTML(q,ok?'ถูกต้อง!':(p==='to'?'หมดเวลา! — คำตอบคือ ':'ยังไม่ใช่ — คำตอบคือ ')+opt(q.a).name,ok);
+    }
     rv.classList.add('on');
     $('nextWrap').hidden=false;
-    $('next').firstChild.textContent=i===QS.length-1?'ดูผลลัพธ์ ':'ข้อถัดไป ';
+    $('next').firstChild.textContent=last?(CLASS?'ส่งคำตอบ ':'ดูผลลัพธ์ '):'ข้อถัดไป ';
   }else{rv.classList.remove('on');rv.innerHTML='';$('nextWrap').hidden=true}
   renderSegs();
 }
 function answer(k){
-  if(picks[i]!==undefined)return;
+  if(HOST||picks[i]!==undefined)return;
   stopTimer();
   picks[i]=k;renderQ();
   setTimeout(()=>$('next').focus({preventScroll:true}),50);
 }
+function go(n){i=n;renderQ();if(!HOST)startTimer();$('qtext').focus({preventScroll:true});window.scrollTo({top:0,behavior:'smooth'})}
 function next(){
+  if(HOST){
+    if(!shown[i]){shown[i]=true;renderQ();return}
+    if(i<QS.length-1)go(i+1);else result();
+    return;
+  }
   if(picks[i]===undefined)return;
-  if(i<QS.length-1){i++;renderQ();startTimer();$('qtext').focus({preventScroll:true});window.scrollTo({top:0,behavior:'smooth'})}
+  if(i<QS.length-1)go(i+1);
+  else if(CLASS){$('waitName').textContent=player;show('wait')}
   else result();
 }
+function prev(){if(HOST&&i>0)go(i-1)}
 function result(){
-  const s=score();
-  $('resScore').textContent=s;
-  let t='ลองทบทวนอีกครั้ง',x='กลับไปดูหลัก AI Data Traffic Light ด้านล่าง แล้วลองเล่นใหม่อีกครั้ง';
-  if(s===8){t='ยอดเยี่ยม! คุณคือ AI Safety Champion';x='ตอบถูกครบทุกข้อ คุณแยกได้ชัดเจนว่าข้อมูลแบบไหนใส่ใน AI ได้ และแบบไหนต้องระวัง'}
-  else if(s>=6){t='เก่งมาก เกือบครบแล้ว';x='เข้าใจหลักการเป็นอย่างดี ลองย้อนดูข้อที่พลาดว่าข้อมูลส่วนไหนทำให้ต้องระวังมากขึ้น'}
-  else if(s>=4){t='มาถูกทางแล้ว';x='ยังมีบางสถานการณ์ที่ต้องแยกให้ชัดขึ้น ลองอ่านเหตุผลในแต่ละข้อ แล้วเล่นใหม่อีกรอบ'}
-  $('t-res').textContent=t;$('resText').textContent=x;$('resName').textContent=player;
-  $('review').innerHTML=QS.map((q,n)=>{
-    const a=opt(q.a),ok=picks[n]===q.a;
-    const mk=ok?'✓ ตอบถูก':(picks[n]==='to'?'✗ หมดเวลา':'✗ ตอบ'+opt(picks[n]).label);
-    return '<div class="rv"><span class="n">'+String(n+1).padStart(2,'0')+'</span><span>'+esc(q.text)+'</span><span class="r"><i style="background:'+a.color+'"></i>'+a.label+' <span class="mark">'+mk+'</span></span></div>';
-  }).join('');
+  $('scoreCard').hidden=HOST;
+  if(!HOST){
+    const s=score();
+    $('resScore').textContent=s;
+    let t='ลองทบทวนอีกครั้ง',x='กลับไปดูหลัก AI Data Traffic Light ด้านล่าง แล้วลองเล่นใหม่อีกครั้ง';
+    if(s===8){t='ยอดเยี่ยม! คุณคือ AI Safety Champion';x='ตอบถูกครบทุกข้อ คุณแยกได้ชัดเจนว่าข้อมูลแบบไหนใส่ใน AI ได้ และแบบไหนต้องระวัง'}
+    else if(s>=6){t='เก่งมาก เกือบครบแล้ว';x='เข้าใจหลักการเป็นอย่างดี ลองย้อนดูข้อที่พลาดว่าข้อมูลส่วนไหนทำให้ต้องระวังมากขึ้น'}
+    else if(s>=4){t='มาถูกทางแล้ว';x='ยังมีบางสถานการณ์ที่ต้องแยกให้ชัดขึ้น ลองอ่านเหตุผลในแต่ละข้อ แล้วเล่นใหม่อีกรอบ'}
+    $('t-res').textContent=t;$('resText').textContent=x;$('resName').textContent=player;
+    $('review').innerHTML=QS.map((q,n)=>{
+      const a=opt(q.a),ok=picks[n]===q.a;
+      const mk=ok?'✓ ตอบถูก':(picks[n]==='to'?'✗ หมดเวลา':'✗ ตอบ'+opt(picks[n]).label);
+      return '<details class="rv"><summary><span class="n">'+String(n+1).padStart(2,'0')+'</span><span>'+esc(q.text)+'</span><span class="r"><i style="background:'+a.color+'"></i>'+a.label+' <span class="mark">'+mk+'</span></span></summary>'+
+        '<div class="rv-body"><p><b>เหตุผล:</b> '+esc(q.reason)+'</p><p><b>'+esc(q.safeLabel)+':</b> '+esc(q.safe)+'</p></div></details>';
+    }).join('');
+    const ring=$('ringP');ring.style.stroke=s>=6?'#33e08a':s>=4?'#ffc83d':'#ff4d5e';
+    ring.style.strokeDashoffset=540.35;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{ring.style.strokeDashoffset=540.35*(1-s/8)}));
+  }
   $('bonusAns').classList.remove('on');$('bonusBtn').hidden=false;
-  const ring=$('ringP');ring.style.stroke=s>=6?'#33e08a':s>=4?'#ffc83d':'#ff4d5e';
-  ring.style.strokeDashoffset=540.35;
+  $('again').textContent=HOST?'ฉายอีกครั้ง':'เล่นอีกครั้ง';
   show('result');
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{ring.style.strokeDashoffset=540.35*(1-s/8)}));
 }
-function start(){i=0;picks=[];$('pnameShow').textContent=player;renderQ();show('quiz');startTimer();$('qtext').focus({preventScroll:true})}
+function start(){i=0;picks=[];shown=[];$('pnameShow').textContent=player;renderQ();show('quiz');if(!HOST)startTimer();else $('timer').hidden=true;$('qtext').focus({preventScroll:true})}
+
+// mode setup
+function applyMode(m){
+  CLASS=m==='class';HOST=m==='host';
+  const b=$('modeBadge');b.hidden=!HOST;b.textContent='โหมดวิทยากร';
+  $('hostLink').hidden=HOST;$('playerLink').hidden=!HOST;
+  $('revealNote').hidden=!CLASS;
+  $('hostNote').hidden=!HOST;
+  $('leadEnd').textContent=HOST?'แล้วเฉลยพร้อมเหตุผลบนจอทีละข้อ':CLASS?'แล้วมาดูเฉลยพร้อมเหตุผลด้วยกัน':'แล้วดูเฉลยพร้อมเหตุผลทันที';
+  $('nameField').hidden=HOST;$('nameLabel').hidden=HOST;$('timerSwitch').hidden=HOST;
+  $('pname').required=!HOST;
+  $('startLabel').textContent=HOST?'เริ่มฉายบนจอ':'เริ่มเล่น';
+  $('scoreBox').hidden=CLASS||HOST;$('playerBox').hidden=HOST;
+}
+applyMode(HOST?'host':'class');
 
 $('joinForm').onsubmit=e=>{
   e.preventDefault();
-  const v=$('pname').value.trim();
-  if(!v){$('pname').focus();return}
-  player=v;useTimer=$('useTimer').checked;start();
+  if(HOST){player='วิทยากร';useTimer=false}
+  else{
+    const v=$('pname').value.trim();
+    if(!v){$('pname').focus();return}
+    player=v;useTimer=$('useTimer').checked;
+  }
+  start();
 };
 $('again').onclick=start;
-$('restartTop').onclick=()=>{stopTimer();i=0;picks=[];show('intro');$('pname').focus()};
+$('seeResult').onclick=result;
+$('restartTop').onclick=()=>{stopTimer();i=0;picks=[];shown=[];show('intro');if(!HOST)$('pname').focus()};
 $('next').onclick=next;
+$('prev').onclick=prev;
 $('opts').onclick=e=>{const b=e.target.closest('.opt');if(b&&!b.disabled)answer(b.dataset.k)};
 $('bonusBtn').onclick=()=>{$('bonusAns').classList.add('on');$('bonusBtn').hidden=true};
 document.addEventListener('keydown',e=>{
   if(!$('quiz').classList.contains('on')||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(HOST){
+    if((e.key==='Enter'||e.key==='ArrowRight'||e.key===' ')&&document.activeElement!==$('next')){e.preventDefault();next()}
+    else if(e.key==='ArrowLeft'){e.preventDefault();prev()}
+    return;
+  }
   if(['1','2','3'].includes(e.key)&&picks[i]===undefined){answer(OPTS[+e.key-1].k)}
   else if(e.key==='Enter'&&picks[i]!==undefined&&document.activeElement!==$('next')){e.preventDefault();next()}
 });
